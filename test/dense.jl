@@ -221,8 +221,8 @@ end
     @test mode(ad) isa ReverseMode
 
     # for 32-bit platforms
-    @test AutoPiste(; mode = ForwardMode(), chunksize=Int(4)) isa AutoPiste{ForwardMode, 4}
-    @test AutoPiste(; mode = ReverseMode(), chunksize=Int(4)) isa AutoPiste{ReverseMode, 4}
+    @test AutoPiste(; mode = ForwardMode(), chunksize = Int(4)) isa AutoPiste{ForwardMode, 4}
+    @test AutoPiste(; mode = ReverseMode(), chunksize = Int(4)) isa AutoPiste{ReverseMode, 4}
 
     # A selector built from constants must stay inferable, which `juliac --trim` relies on
     @test @inferred((() -> AutoPiste(; chunksize = 4))()) isa AutoPiste{ForwardMode, 4}
