@@ -1,7 +1,9 @@
 name = "ADTypes"
 uuid = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
-authors = ["Vaibhav Dixit <vaibhavyashdixit@gmail.com>, Guillaume Dalle and contributors"]
-version = "1.24.0"
+authors = [
+    "Vaibhav Dixit <vaibhavyashdixit@gmail.com>, Guillaume Dalle and contributors",
+]
+version = "1.25.0"
 
 [deps]
 PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
@@ -37,4 +39,12 @@ SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["ChainRulesCore", "EnzymeCore", "SafeTestsets", "SciMLTesting", "Setfield", "SparseArrays", "Test"]
+test = [
+    "ChainRulesCore",
+    "EnzymeCore",
+    "SafeTestsets",
+    "SciMLTesting",
+    "Setfield",
+    "SparseArrays",
+    "Test",
+]
