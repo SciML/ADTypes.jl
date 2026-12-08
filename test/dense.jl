@@ -203,6 +203,49 @@ end
     @test ad.config === nothing
 end
 
+@testset "AutoPiste" begin
+    ad = AutoPiste()
+    @test ad isa AbstractADType
+    @test ad isa AutoPiste{ForwardMode, nothing}
+    @test mode(ad) isa ForwardMode
+
+    ad = AutoPiste(; chunksize = 4)
+    @test ad isa AutoPiste{ForwardMode, 4}
+    @test mode(ad) isa ForwardMode
+
+    ad = AutoPiste(; chunksize = Val(4))
+    @test ad isa AutoPiste{ForwardMode, 4}
+
+    ad = AutoPiste(; mode = ReverseMode())
+    @test ad isa AutoPiste{ReverseMode, nothing}
+    @test mode(ad) isa ReverseMode
+
+    # for 32-bit platforms
+    @test AutoPiste(; mode = ForwardMode(), chunksize = Int(4)) isa AutoPiste{ForwardMode, 4}
+    @test AutoPiste(; mode = ReverseMode(), chunksize = Int(4)) isa AutoPiste{ReverseMode, 4}
+
+    # A selector built from constants must stay inferable, which `juliac --trim` relies on
+    @test @inferred((() -> AutoPiste(; chunksize = 4))()) isa AutoPiste{ForwardMode, 4}
+    @test @inferred((() -> AutoPiste(; chunksize = Val(4)))()) isa AutoPiste{ForwardMode, 4}
+    @test @inferred((() -> AutoPiste(; mode = ReverseMode()))()) isa
+        AutoPiste{ReverseMode, nothing}
+
+    @test_throws TypeError AutoPiste(; mode = SymbolicMode())
+
+    # Non-isbits values ("4", BigInt, Vector) cannot be type parameters, so they must be
+    # rejected before `AutoPiste{M, chunksize}` is formed, or they surface as a TypeError
+    for chunksize in (
+            4.0, :wide, true, Val(:wide), 0, -1, Val(0), "4", big(4), [4], Int16(4), missing,
+        )
+        @test_throws ArgumentError AutoPiste(; chunksize)
+        @test_throws ArgumentError AutoPiste(; mode = ReverseMode(), chunksize)
+    end
+    @test_throws ArgumentError AutoPiste{ForwardMode, :wide}(ForwardMode())
+    @test_throws ArgumentError AutoPiste{ReverseMode, 4.0}(ReverseMode())
+    @test_throws ArgumentError AutoPiste{ForwardMode, 0}(ForwardMode())
+    @test_throws ArgumentError AutoPiste{ForwardMode, Val(4)}(ForwardMode())
+end
+
 @testset "AutoPolyesterForwardDiff" begin
     ad = AutoPolyesterForwardDiff()
     @test ad isa AbstractADType

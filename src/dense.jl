@@ -385,6 +385,62 @@ function Base.show(io::IO, backend::AutoMooncakeForward)
 end
 
 """
+    AutoPiste{M,chunksize}
+
+Struct used to select the [Piste.jl](https://github.com/EvoArt/Piste.jl) backend for automatic differentiation.
+
+Defined by [ADTypes.jl](https://github.com/SciML/ADTypes.jl).
+
+# Constructors
+
+    AutoPiste(; mode=ForwardMode(), chunksize=nothing)
+
+`chunksize` may also be given as `Val(n)`, which produces the same selector type as the `Int` `n`.
+
+# Type parameters
+
+  - `chunksize`: the number of partials carried per forward pass (forward mode only), either `nothing` or a positive `Int`.
+    Pass an explicit value when compiling with `juliac --trim`, so that the width is known statically.
+    Any other value throws an `ArgumentError`.
+
+# Fields
+
+  - `mode::M`: either [`ForwardMode()`](@ref ForwardMode) (dual numbers) or [`ReverseMode()`](@ref ReverseMode) (a tape).
+"""
+struct AutoPiste{M <: Union{ForwardMode, ReverseMode}, chunksize} <: AbstractADType
+    mode::M
+
+    function AutoPiste{M, chunksize}(mode::M) where {M <: Union{ForwardMode, ReverseMode}, chunksize}
+        _check_piste_chunksize(chunksize)
+        return new{M, chunksize}(mode)
+    end
+end
+
+# Runs before `chunksize` becomes a type parameter: a non-isbits value such as a `String`,
+# `BigInt` or `Vector` would otherwise throw a `TypeError` from `AutoPiste{M, chunksize}`.
+function _check_piste_chunksize(chunksize)
+    if !(chunksize isa Union{Nothing, Int})
+        throw(ArgumentError("chunksize must be `nothing` or an `Int`, got $(repr(chunksize))"))
+    elseif chunksize isa Int && chunksize <= 0
+        throw(ArgumentError("chunksize must be positive, got $chunksize"))
+    end
+    return chunksize
+end
+
+function AutoPiste(; mode::M = ForwardMode(), chunksize = nothing) where {M}
+    return AutoPiste{M, _check_piste_chunksize(_unwrap_val(chunksize))}(mode)
+end
+
+mode(backend::AutoPiste) = backend.mode
+
+function Base.show(io::IO, backend::AutoPiste{M, chunksize}) where {M, chunksize}
+    print(io, AutoPiste, "(")
+    print(io, "mode=", repr(backend.mode; context = io))
+    chunksize !== nothing && print(io, ", chunksize=", repr(chunksize; context = io))
+    return print(io, ")")
+end
+
+"""
     AutoPolyesterForwardDiff{chunksize,T}
 
 Struct used to select the [PolyesterForwardDiff.jl](https://github.com/JuliaDiff/PolyesterForwardDiff.jl) backend for automatic differentiation.

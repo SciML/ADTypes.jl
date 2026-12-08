@@ -48,6 +48,9 @@ for backend in [
         ADTypes.AutoMooncake(; config = :config),
         ADTypes.AutoMooncakeForward(),
         ADTypes.AutoMooncakeForward(; config = :config),
+        ADTypes.AutoPiste(),
+        ADTypes.AutoPiste(; mode = ADTypes.ReverseMode()),
+        ADTypes.AutoPiste(; chunksize = 4),
         ADTypes.AutoPolyesterForwardDiff(),
         ADTypes.AutoPolyesterForwardDiff(chunksize = 3, tag = :tag),
         ADTypes.AutoReverseDiff(),
@@ -99,4 +102,27 @@ using Setfield
     @set! ad.tag = CustomTestTag()
     @test ad.tag isa CustomTestTag
     @test ad isa AutoPolyesterForwardDiff{10}
+
+    ad = AutoPiste()
+    @set! ad.mode = ADTypes.ReverseMode()
+    @test ad isa AutoPiste{ADTypes.ReverseMode, nothing}
+
+    ad = AutoPiste(; chunksize = 4)
+    @set! ad.mode = ADTypes.ForwardMode()
+    @test ad isa AutoPiste{ADTypes.ForwardMode, 4}
+
+    ad = AutoPiste(; mode = ADTypes.ReverseMode(), chunksize = 4)
+    @set! ad.mode = ADTypes.ForwardMode()
+    @test ad isa AutoPiste{ADTypes.ForwardMode, 4}
+end
+
+@testset "AutoPiste printing round-trips" begin
+    for ad in (
+            AutoPiste(),
+            AutoPiste(; chunksize = 4),
+            AutoPiste(; mode = ADTypes.ReverseMode()),
+            AutoPiste(; mode = ADTypes.ReverseMode(), chunksize = 4),
+        )
+        @test eval(Meta.parse(repr(ad))) === ad
+    end
 end
