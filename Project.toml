@@ -17,9 +17,9 @@ ADTypesConstructionBaseExt = "ConstructionBase"
 ADTypesEnzymeCoreExt = "EnzymeCore"
 
 [compat]
-ChainRulesCore = "1.0.2"
-ConstructionBase = "1.5"
-EnzymeCore = "0.5.3,0.6,0.7,0.8"
+ChainRulesCore = "1.26"
+ConstructionBase = "1.6"
+EnzymeCore = "0.8.20"
 PrecompileTools = "1.2.1"
 SafeTestsets = "0.1"
 SciMLTesting = "2.4"
