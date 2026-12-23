@@ -2,7 +2,7 @@
 
 [![Docs stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://docs.sciml.ai/ADTypes/stable/)
 [![Docs dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://docs.sciml.ai/ADTypes/dev/)
-[![Build Status](https://github.com/SciML/ADTypes.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/SciML/ADTypes.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Build Status](https://github.com/SciML/ADTypes.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/SciML/ADTypes.jl/actions/workflows/CI.yml?query=branch%3Amain)
 [![Coverage](https://codecov.io/gh/SciML/ADTypes.jl/branch/main/graph/badge.svg)](https://app.codecov.io/gh/SciML/ADTypes.jl)
 
 ADTypes.jl is a multi-valued logic system to choose an automatic differentiation (AD) package and specify its parameters.
