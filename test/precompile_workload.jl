@@ -6,6 +6,8 @@ using ADTypes: Auto, AutoForwardDiff, AutoReverseDiff, AutoSparse, ForwardMode,
     NoColoringAlgorithm, column_coloring, row_coloring, symmetric_coloring, mode
 using Test
 
+@test ADTypes._precompile_workload() === nothing
+
 forward_ad = AutoForwardDiff(; chunksize = 4)
 @test mode(forward_ad) isa ForwardMode
 @test mode(AutoReverseDiff(; compile = true)) isa ReverseMode

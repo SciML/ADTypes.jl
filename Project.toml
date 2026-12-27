@@ -3,9 +3,6 @@ uuid = "47edcb42-4c32-4615-8424-f2b9edc5f35b"
 authors = ["Vaibhav Dixit <vaibhavyashdixit@gmail.com>, Guillaume Dalle and contributors"]
 version = "1.25.1"
 
-[deps]
-PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
-
 [weakdeps]
 ChainRulesCore = "d360d2e6-b24c-11e9-a2a3-2a2ae2dbcce4"
 ConstructionBase = "187b0558-2788-49d3-abe0-74a17ed4e7c9"
@@ -20,7 +17,6 @@ ADTypesEnzymeCoreExt = "EnzymeCore"
 ChainRulesCore = "1.26"
 ConstructionBase = "1.6"
 EnzymeCore = "0.8.20"
-PrecompileTools = "1.2.1"
 SafeTestsets = "0.1"
 SciMLTesting = "2.4"
 Setfield = "1"
