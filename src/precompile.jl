@@ -28,3 +28,16 @@ function _precompile_workload()
 end
 
 precompile(_precompile_workload, ())
+
+# `_precompile_workload` inlines these, which leaves no cached code for direct calls
+precompile(KnownJacobianSparsityDetector, (BitMatrix,))
+precompile(KnownHessianSparsityDetector, (BitMatrix,))
+precompile(hessian_sparsity, (typeof(sum), Vector{Float64}, NoSparsityDetector))
+precompile(
+    hessian_sparsity,
+    (typeof(sum), Vector{Float64}, KnownHessianSparsityDetector{BitMatrix})
+)
+precompile(column_coloring, (BitMatrix, NoColoringAlgorithm))
+precompile(row_coloring, (BitMatrix, NoColoringAlgorithm))
+precompile(symmetric_coloring, (BitMatrix, NoColoringAlgorithm))
+precompile(Auto, (Symbol,))
