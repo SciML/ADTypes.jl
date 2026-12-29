@@ -1,6 +1,4 @@
-using PrecompileTools: @compile_workload
-
-@compile_workload begin
+function _precompile_workload()
     forward_ad = AutoForwardDiff(; chunksize = 4)
     mode(forward_ad)
     mode(AutoReverseDiff(; compile = true))
@@ -26,4 +24,20 @@ using PrecompileTools: @compile_workload
     column_coloring(matrix, coloring)
     row_coloring(matrix, coloring)
     symmetric_coloring(pattern, coloring)
+    return nothing
 end
+
+precompile(_precompile_workload, ())
+
+# `_precompile_workload` inlines these, which leaves no cached code for direct calls
+precompile(KnownJacobianSparsityDetector, (BitMatrix,))
+precompile(KnownHessianSparsityDetector, (BitMatrix,))
+precompile(hessian_sparsity, (typeof(sum), Vector{Float64}, NoSparsityDetector))
+precompile(
+    hessian_sparsity,
+    (typeof(sum), Vector{Float64}, KnownHessianSparsityDetector{BitMatrix})
+)
+precompile(column_coloring, (BitMatrix, NoColoringAlgorithm))
+precompile(row_coloring, (BitMatrix, NoColoringAlgorithm))
+precompile(symmetric_coloring, (BitMatrix, NoColoringAlgorithm))
+precompile(Auto, (Symbol,))
